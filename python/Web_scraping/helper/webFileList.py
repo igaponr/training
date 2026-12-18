@@ -218,13 +218,18 @@ class WebFileList:
             __web_file.download_requests()
 
     def download_irvine(self):
-        """irvineを用いて、ファイルリストをダウンロードする
-        :return:
-        """
-        __irvine = helper.irvine.Irvine(self.get_only_url_of_file_not_exist(),
-                                        self.get_download_path_from_1st_element(),
-                                        self.get_only_file_name_of_file_not_exist(),
-                                        )
+        """irvineを用いてファイルリストをダウンロードする"""
+        url_list = self.get_only_url_of_file_not_exist()
+        # ダウンロード対象がない場合は正常終了
+        if not url_list:
+            print("ダウンロード対象のファイルはありません。")
+            return
+        __irvine = helper.irvine.Irvine(
+            url_list,
+            self.get_download_path_from_1st_element(),
+            self.get_only_file_name_of_file_not_exist(),
+        )
+
         __irvine.download()
 
     def download_chrome_driver(self):
@@ -294,16 +299,16 @@ class WebFileList:
         return True
 
     def delete_local_folder(self):
-        """ファイルリストのローカルファイルをフォルダごと削除する
-        :return: None
-        """
-        __zip_folder = self.get_download_path_from_1st_element()
-        print('ファイル削除します(フォルダごと削除して、フォルダを作り直します)')
-        shutil.rmtree(__zip_folder)
-        if __zip_folder[len(__zip_folder) - 1] == '\\':
-            os.mkdir(__zip_folder)
-        else:
-            os.mkdir(__zip_folder + '\\')
+        """ダウンロードフォルダを削除して作り直す"""
+        folder = pathlib.Path(self.get_download_path_from_1st_element())
+        if folder.is_symlink() or folder.resolve().name != 'download':
+            raise ValueError(f"削除対象が想定外のフォルダです: {folder}")
+        if folder.exists():
+            if not folder.is_dir():
+                raise NotADirectoryError(str(folder))
+            shutil.rmtree(folder)
+        folder.mkdir(parents=True, exist_ok=True)
+        print(f"ダウンロードフォルダを初期化しました: {folder}")
 
     def delete_local_files(self):
         """ファイルリストのファイルについて、ローカルから削除する

@@ -437,6 +437,8 @@ class Crawling:
                         print(f"最終画像URLの取得成功: {last_image_url}")
                         # ダウンロード実行
                         web_file_list = helper.webFileList.WebFileList([last_image_url])
+                        # 前回のダウンロードファイルを削除
+                        web_file_list.delete_local_folder()
                         web_file_list.update_value_object_by_deployment_url_list()
                         web_file_list.download_irvine()
                         # 拡張子違いのチェックとリトライ（irvine側）
