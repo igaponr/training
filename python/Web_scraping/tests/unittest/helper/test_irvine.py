@@ -23,9 +23,18 @@ def temp_download_list_file(tmp_path):
 @pytest.fixture
 def irvine_value(monkeypatch, tmp_path, temp_download_list_file):
     """IrvineHelperValueのインスタンスを作成するfixture."""
-    # Irvine.exeのパスはダミーを使用（実際には存在しないパス）
-    dummy_exe_path = str(tmp_path / "dummy_irvine.exe")
+    # テスト用の一時的なダミーIrvine.exeとダウンロードリストパスを使用
+    dummy_exe = tmp_path / "dummy_irvine.exe"
+    dummy_exe.write_text("", encoding="utf-8")
+    dummy_exe_path = str(dummy_exe)
+    dummy_list_path = str(tmp_path / "irvine_download_list.txt")
     monkeypatch.setattr(helper.irvine.IrvineValue, "exe_path", dummy_exe_path)
+    monkeypatch.setattr(helper.irvine.IrvineValue, "list_path", dummy_list_path)
+    monkeypatch.setattr(
+        helper.irvine.IrvineValue.__init__,
+        "__defaults__",
+        (dummy_exe_path, dummy_list_path),
+    )
     return helper.irvine.IrvineValue(temp_download_list_file)
 
 

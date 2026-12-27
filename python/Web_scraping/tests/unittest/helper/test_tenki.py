@@ -11,13 +11,16 @@ import helper.tenki
 import helper.spreadsheet
 
 RESULT_FILE_PATH = './result'  # タイトルと、ダウンロードするファイルのURLの列挙を書き込むファイル
+JSON_KEYFILE_NAME = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                 '../../../json/tenki-347610-1bc0fec79f90.json').replace(os.sep, '/')
 
 
+@unittest.skipUnless(os.path.isfile(JSON_KEYFILE_NAME),
+                     f"認証キーファイルが存在しないためスキップ: {JSON_KEYFILE_NAME}")
 class TestTenkiKairyu(unittest.TestCase):
     def setUp(self):
         print("setUp")
-        self.json_keyfile_name = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                              '../../../json/tenki-347610-1bc0fec79f90.json').replace(os.sep, '/')
+        self.json_keyfile_name = JSON_KEYFILE_NAME
         self.workbook_name = '天気予報'
         self.worksheet_name = '射水市海竜町data'
         self.spreadsheet = helper.spreadsheet.Spreadsheet(self.json_keyfile_name,
@@ -68,11 +71,12 @@ class TestTenkiKairyu(unittest.TestCase):
         self.spreadsheet.write_dict_columns(tenki1.create_line_bot_toba_format(), (1, 1))
         self.spreadsheet.save_text(RESULT_FILE_PATH + worksheet_name + 'spreadsheet2.txt')
 
+@unittest.skipUnless(os.path.isfile(JSON_KEYFILE_NAME),
+                     f"認証キーファイルが存在しないためスキップ: {JSON_KEYFILE_NAME}")
 class TestTenkiWakura(unittest.TestCase):
     def setUp(self):
         print("setUp")
-        self.json_keyfile_name = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                              '../../../json/tenki-347610-1bc0fec79f90.json').replace(os.sep, '/')
+        self.json_keyfile_name = JSON_KEYFILE_NAME
         self.workbook_name = '天気予報'
         self.worksheet_name = '七尾市和倉町data'
         self.spreadsheet = helper.spreadsheet.Spreadsheet(self.json_keyfile_name,

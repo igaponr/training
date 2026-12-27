@@ -2,6 +2,7 @@ import unittest
 import os
 import sys
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')))
+import helper.irvine
 import helper.webFile
 import helper.webFileList
 
@@ -83,6 +84,8 @@ class MyTestCase(unittest.TestCase):
         test_target.delete_local_files()
         self.assertFalse(test_target.is_exist())
 
+    @unittest.skipUnless(os.path.isfile(helper.irvine.IrvineValue.exe_path),
+                         f"Irvine実行ファイルが存在しないためスキップ: {helper.irvine.IrvineValue.exe_path}")
     def test_download_irvine(self):
         """対象URLリストのファイルをirvineでダウンロードする"""
         test_target = helper.webFileList.WebFileList(self.image_url_list)
