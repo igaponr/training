@@ -167,28 +167,8 @@ pip install awscli
 
 
 ## Python/Movie
-- Windowsキーを押す
-- 検索ボックスに「cmd」と入力
-- Ctrl + Shift + Enterを押す(管理者として実行)
-- 以下のコマンドを実行する
-
-```commandline:cmd.exe（管理者として実行）
-choco install ffmpeg
-```
-
-- 途中選択肢が出る場合は、すべてy + Enterする。
-- 以下のコマンドを実行する
-
-```commandline:cmd.exe（管理者として実行）
-pip install soundfile
-pip install numpy
-```
-
-
-### 参考
-
-- [Pythonでのwavファイル操作](https://qiita.com/Dsuke-K/items/2ad4945a81644db1e9ff)
-- [PythonでYouTube用動画のカットとテロップ挿入を自動化してみた！](https://kajimublog.com/python-video-cut/)
+別リポジトリへ移行しました：
+- [igaponr/movie-tools](https://github.com/igaponr/movie-tools)
 
 
 # python/Web_scraping
@@ -217,10 +197,5 @@ aws s3 syncコマンドは、とりあえずおいといて、AWS S3のバケッ
 
 
 # python/Movie
-動画から無音部分をカットするために、有音部分を切り出す
-
-- movieCutter：指定したmovファイルから、有音部分のmovを切り出す
-
-### 参考
-
-- [PythonでYouTube用動画のカットとテロップ挿入を自動化してみた！](https://kajimublog.com/python-video-cut/)
+別リポジトリへ移行しました：
+- [igaponr/movie-tools](https://github.com/igaponr/movie-tools)

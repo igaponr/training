@@ -33,26 +33,14 @@ Desktop.ini
 # Moved to separate repository (igaponr/web-scraping)
 python/Web_scraping/
 
-# Sphinx / Docs intermediate & build outputs
-python/Movie/docs/build/
+# Moved to separate repository (igaponr/movie-tools)
+python/Movie/
 
 # PowerShell generated AI context
 ps1/ai_context*.md
 
 # Test outputs
 crawling_list*_test.txt
-
-# Movie raw media / rendered outputs (tracked files remain tracked)
-python/Movie/**/*.mp4
-python/Movie/**/*.MP4
-python/Movie/**/*.mov
-python/Movie/**/*.MOV
-python/Movie/**/*.srt
-python/Movie/**/*.SRT
-python/Movie/**/*.jpg
-python/Movie/**/*.JPG
-python/Movie/**/*.png
-python/Movie/**/*.PNG
 
 # OpenSCAD generated binaries
 openscad/**/*.stl
