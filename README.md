@@ -192,31 +192,8 @@ pip install numpy
 
 
 # python/Web_scraping
-webクローリング関連の処理を行う。
-使い方は、[ドキュメント](https://igaponr.github.io/training/index.html)や、ユニットテスト（例えば、test_crawling.py）を参照のこと
-
-- chromeDriver: selenium chromeドライバーのヘルパークラス
-- crawling: クローリングヘルパークラス
-  - web巡回して、スクレイピングして、ファイルダウンロードして、zipファイルにまとめる
-- egoser_zipper: google 画像検索して、先頭20サムネイル画像をzipにまとめる
-- irvineHelper: Irvineを操作するヘルパークラス
-- uri: URLのヘルパークラス
-  - URLのパス、ファイル名、拡張子、DataURIのデータ、ファイルの存在確認など
-- webFile: webファイルのヘルパークラス
-  - URLから、ダウンロードしたり、ファイル名変更したり、存在確認したり、削除したりする
-- webFileList: webファイルリストのヘルパークラス
-  - URLリストから、webFileのリストを作って、操作する。まとめてだウンロードしたり、zipファイルにする
-
-### 参考
-
-- [note.nkmk.me Python関連記事まとめ](https://note.nkmk.me/python-post-summary/)
-- [querySelectorAll CSSセレクタ](https://developer.mozilla.org/ja/docs/Web/API/Element/querySelectorAll)
-- [Python URL操作](https://villhell.com/2019/07/30/python-url/)
-- [README作成補助](https://qiita.com/Kyome/items/2112e9d1871ec0a367ea?utm_source=Qiita%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%B9&utm_campaign=615586dc3e-Qiita_newsletter_425_08_26_2020_COPY_02&utm_medium=email&utm_term=0_e44feaa081-615586dc3e-33718969)
-- [Irvine](http://hp.vector.co.jp/authors/VA024591/doc/manual.html)
-- [【完全版】PythonとSeleniumでブラウザを自動操作(クローリング／スクレイピング)するチートシート](https://tanuhack.com/selenium/)
-- [PythonでSeleniumを操作する](https://kurozumi.github.io/selenium-python/index.html)
-- [Selenium クリックリファレンスAPI(逆引き)](https://www.seleniumqref.com/api/webdriver_gyaku.html)
+別リポジトリへ移行しました：
+- [igaponr/web-scraping](https://github.com/igaponr/web-scraping)
 
 
 # python/AWS_S3

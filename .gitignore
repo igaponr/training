@@ -29,28 +29,18 @@ Desktop.ini
 # Environment / Secrets
 .env
 .env.*
-python/Web_scraping/json/line_message_api_config.json
-python/Web_scraping/json/slack_message_api_config.json
-python/Web_scraping/json/tenki-*.json
+
+# Moved to separate repository (igaponr/web-scraping)
+python/Web_scraping/
 
 # Sphinx / Docs intermediate & build outputs
-docs/.doctrees/
 python/Movie/docs/build/
 
 # PowerShell generated AI context
 ps1/ai_context*.md
 
-# Web_scraping working directories & runtime outputs
-python/Web_scraping/work/
-python/Web_scraping/download/
-python/Web_scraping/archive/
-python/Web_scraping/chrome_version*.txt
-python/Web_scraping/crawling_list*.txt
-python/Web_scraping/downloadlist.txt
-python/Web_scraping/irvine_download_list.txt
+# Test outputs
 crawling_list*_test.txt
-python/Web_scraping/tests/unittest/helper/crawling_list*_test.txt
-python/Web_scraping/tests/unittest/helper/result*.txt
 
 # Movie raw media / rendered outputs (tracked files remain tracked)
 python/Movie/**/*.mp4
