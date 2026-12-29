@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+ENV/
+env/
+.eggs/
+*.egg-info/
+dist/
+build/
+.coverage
+htmlcov/
+
+# IDE / Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Environment / Secrets
+.env
+.env.*
+
+# Moved to separate repository (igaponr/web-scraping)
+python/Web_scraping/
+
+# Moved to separate repository (igaponr/movie-tools)
+python/Movie/
+
+# Moved to separate repository (igaponr/aws-tools)
+python/AWS_S3/
+
+# PowerShell generated AI context
+ps1/ai_context*.md
+
+# Test outputs
+crawling_list*_test.txt
+
+# OpenSCAD generated binaries
+openscad/**/*.stl
+openscad/**/*.zip
