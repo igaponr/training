@@ -149,21 +149,8 @@ pip install webdriver-manager
 
 
 ## python/AWS_S3
-AWS S3バケットへのデータバックアップとリストアする
-
-- Windowsキーを押す
-- 検索ボックスに「cmd」と入力
-- Ctrl + Shift + Enterを押す(管理者として実行)
-- 以下のコマンドを実行する
-
-```commandline:cmd.exe（管理者として実行）
-pip install boto3
-pip install awscli
-```
-
-### 参考(AWS_S3)
-
-- [Windows のデータを Amazon S3 へバックアップする](https://codebookshelf.com/2017/06/windows-%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E3%82%92-amazon-s3-%E3%81%B8%E3%83%90%E3%83%83%E3%82%AF%E3%82%A2%E3%83%83%E3%83%97%E3%81%99%E3%82%8B/)
+別リポジトリへ移行しました：
+- [igaponr/aws-tools](https://github.com/igaponr/aws-tools)
 
 
 ## Python/Movie
@@ -177,23 +164,8 @@ pip install awscli
 
 
 # python/AWS_S3
-aws s3 syncコマンドは、とりあえずおいといて、AWS S3のバケットと、ローカルフォルダを同期したり操作する。削除は反映できないけど。
-
-- listall：S3バケットとローカルフォルダのオブジェクト情報を取得して、結果ファイルに書き出す
-- uploadS3：S3バケットとローカルフォルダのオブジェクト情報を取得して、localよりbucketの日付が古いファイルをアップロードする
-
-
-### 参考
-
-- [Boto3 Docs](https://boto3.amazonaws.com/v1/documentation/api/latest/index.html#)
-  ([S3.ServiceResource](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3.html#service-resource)
-  /[S3.Bucket](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3.html#S3.Bucket)
-  /[S3.Object](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3.html#S3.Object)
-  )
-- [boto3を使ってS3をごにょごにょする](https://qiita.com/is_ryo/items/e16527db5800854cd95f)
-- [Boto3 で S3 のオブジェクトを操作する（高レベルAPIと低レベルAPI）](https://qiita.com/sokutou-metsu/items/5ba7531117224ee5e8af)
-- [Boto3でS3のリスト出力をするときは、list_objects_v2ではなくBucket().objects.filterを使おう](https://qiita.com/elyunim26/items/a513226b76b3cb8928c2)
-- [AWS SDK for Python (Boto3) で S3 のオブジェクトの所有者情報を取得する際に気をつけること](https://blog.serverworks.co.jp/boto3-python-s3-object)
+別リポジトリへ移行しました：
+- [igaponr/aws-tools](https://github.com/igaponr/aws-tools)
 
 
 # python/Movie
